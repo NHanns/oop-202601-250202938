@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor Pemohon
+    participant Jadwal as JadwalPeminjaman
+
+    Pemohon->>Jadwal: ajukan(baru)
+    activate Jadwal
+
+    Jadwal->>Jadwal: bentrok(baru)
+
+    alt Jadwal tidak bentrok
+        Jadwal->>Jadwal: tambah(baru)
+        Jadwal-->>Pemohon: Pengajuan berhasil
+    else Jadwal bentrok
+        Jadwal-->>Pemohon: PeminjamanBentrokException
+    end
+
+    deactivate Jadwal
