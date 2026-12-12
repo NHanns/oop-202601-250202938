@@ -1,4 +1,4 @@
-# 01. Setup Environment: JDK 21, Maven, Git, dan IDE
+ # 01. Setup Environment: JDK 21, Maven, Git, dan IDE
 
 Bab ini memandu Anda menyiapkan seluruh alat dasar pengembangan Java sebelum menyentuh kode proyek **Aset-Pinjam**. Pastikan seluruh langkah verifikasi di bagian akhir berhasil sebelum melangkah ke Bab 02.
 

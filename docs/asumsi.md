@@ -1,3 +1,4 @@
+
 # Asumsi dan Keputusan Desain
 
 ## Aturan ambigu dari docs/aturan-bisnis.md
@@ -7,7 +8,7 @@
 - Pertanyaan: Peminjaman 09:00–11:00 dan 11:00–13:00 pada aset yang sama bentrok atau tidak?
 - Keputusan: Tidak bentrok jika waktu selesai peminjaman pertama sama dengan waktu mulai peminjaman berikutnya.
 - Alasan: Kedua peminjaman tidak menggunakan aset pada waktu yang bersamaan.
-- Dampak ke kode: Validasi bentrok pada proses pengajuan peminjaman.
+- Dampak ke kode: Pemeriksaan bentrok pada metode `JadwalPeminjaman.bentrok()`.
 - Tes yang membuktikan: `batasWaktuBerurutanTidakBentrok()`.
 
 ### A-02: Perhitungan keterlambatan sebagian hari
@@ -63,4 +64,7 @@
 ### A-08: Rumus denda progresif
 
 - Pertanyaan: Bagaimana menentukan kenaikan denda agar semakin besar ketika jumlah hari keterlambatan bertambah?
-- Keputusan: Menggunakan denda flat sebagai dasar, kemudian menaikkan persentase sebesar 5% untuk setiap hari setelah hari pertama. Hari ke-1 dikenakan 100% denda flat, hari ke-2 sebesar 105%, hari ke-3 sebesar 110%, dan seterusnya. Keterlambatan 0 hari dikenakan denda Rp0. Hasil perhitungan dibulatkan ke atas ke
+- Keputusan: Menggunakan denda flat sebagai dasar, kemudian menaikkan persentase sebesar 5% untuk setiap hari setelah hari pertama. Hari ke-1 dikenakan 100% denda flat, hari ke-2 sebesar 105%, hari ke-3 sebesar 110%, dan seterusnya. Keterlambatan 0 hari dikenakan denda Rp0. Hasil perhitungan dibulatkan ke atas ke rupiah terdekat.
+- Alasan: Denda progresif memberikan konsekuensi yang meningkat seiring bertambahnya hari keterlambatan, tetapi tetap menggunakan denda flat sebagai dasar perhitungan.
+- Dampak ke kode: Implementasi perhitungan pada `DendaProgresif.hitung()`.
+- Tes yang membuktikan: Pengujian denda progresif pada `Minggu05AbstraksiTest`.
