@@ -1,9 +1,10 @@
+
 package id.ac.upb.asetpinjam.exception;
 
-/** Minggu 9: jadwal peminjaman bentrok. Pesan harus menyebut aset yang bentrok (ubah konstruktornya). */
+/** Exception ketika jadwal peminjaman aset bentrok. */
 public class PeminjamanBentrokException extends AsetPinjamException {
 
-    public PeminjamanBentrokException() {
-        super("TODO minggu 9: isi pesan yang jelas");
+    public PeminjamanBentrokException(String kodeAset) {
+        super("Peminjaman bentrok dengan jadwal lain untuk aset: " + kodeAset);
     }
 }
